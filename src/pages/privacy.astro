@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+---
+
+<BaseLayout title="Privacy" description="Privacy notice for the Ritch & Associates website concept and its representative local-only inquiry form.">
+  <PageHeader eyebrow="Policy record" number="009" title="Privacy in this concept." intro="This page explains the current mock-up behavior. Production collection, retention, security, and deletion terms require approval before launch." />
+  <article class="policy section-shell">
+    <section>
+      <span class="notation">01 / Current behavior</span>
+      <h2>No inquiry data is transmitted.</h2>
+      <p>The representative contact form operates only in your browser. Submitting it displays a local success state. The concept does not send, save, route, email, log, or analyze the information entered.</p>
+    </section>
+    <section>
+      <span class="notation">02 / Sensitive information</span>
+      <h2>Do not provide sensitive materials.</h2>
+      <p>Do not submit privileged, classified, regulated, or highly sensitive information. Do not include personal identifiers, account credentials, protected government information, or detailed incident evidence.</p>
+    </section>
+    <section>
+      <span class="notation">03 / Production requirements</span>
+      <h2>Terms must follow approved operations.</h2>
+      <p>Before production launch, the organization must approve data recipients, collection purposes, security measures, retention periods, deletion procedures, service providers, and a method for privacy requests. The production notice should reflect the implemented system, not this concept.</p>
+    </section>
+    <section>
+      <span class="notation">04 / No privilege</span>
+      <h2>An inquiry does not create legal privilege.</h2>
+      <p>Using the website or a future inquiry form does not create an attorney-client relationship or make submitted information protected by attorney-client privilege.</p>
+    </section>
+  </article>
+</BaseLayout>

@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import ServiceDockets from "../components/ServiceDockets.astro";
+import InquiryStrip from "../components/InquiryStrip.astro";
+---
+
+<BaseLayout title="Services" description="Explore Ritch & Associates advisory categories across government relations, regulatory strategy, special situations, incentives, grants, and public-private partnerships.">
+  <PageHeader eyebrow="Services docket" number="006" title="Strategic work starts with the situation, not a template." intro="These four working categories describe where Ritch & Associates may help leadership assess context, coordinate advisors, and define a disciplined course of action." />
+  <figure class="record-plate section-shell">
+    <img src="/assets/redaction-papers.webp" alt="Layered public-record papers with black redactions and scarlet registration marks" loading="eager" />
+  </figure>
+  <section class="section-shell page-dockets" aria-labelledby="service-briefs">
+    <div class="section-kicker"><span id="service-briefs">Open briefs</span><span>Review scope and limits</span></div>
+    <ServiceDockets />
+    <aside class="record-note">
+      <span class="notation">Record note</span>
+      <p>Actual scope depends on the matter, responsible advisors, applicable requirements, and a confirmed engagement. These descriptions do not promise eligibility, approval, influence, funding, or outcomes.</p>
+    </aside>
+  </section>
+  <InquiryStrip heading="Start with the situation as it stands." />
+</BaseLayout>

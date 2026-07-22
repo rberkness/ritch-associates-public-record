@@ -1,0 +1,100 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const pageTitle = title === "Ritch & Associates" ? title : `${title} | Ritch & Associates`;
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Ritch & Associates",
+  url: "https://ritchandassociates.com/",
+  parentOrganization: {
+    "@type": "Organization",
+    name: "Ritch Ventures",
+  },
+};
+const currentPath = Astro.url.pathname;
+const navItems = [
+  ["Services", "/services"],
+  ["About", "/about"],
+  ["Contact", "/contact"],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/assets/logo-ritch-and-associates.png" />
+    <meta name="theme-color" content="#F4F6F3" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ritch & Associates" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/assets/public-record-og.png", Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL("/assets/public-record-og.png", Astro.site)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(organization)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header" data-header>
+      <a class="wordmark" href="/" aria-label="Ritch and Associates home">
+        <span>Ritch</span>
+        <span>& Associates</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span>Index</span>
+        <span class="nav-toggle-mark" aria-hidden="true">+</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        {navItems.map(([label, href], index) => (
+          <a href={href} aria-current={currentPath === href ? "page" : undefined}>
+            <span class="nav-number">0{index + 1}</span>{label}
+          </a>
+        ))}
+        <a class="nav-cta" href="/contact">
+          <span class="nav-number">04</span>Request a Conversation
+        </a>
+      </nav>
+    </header>
+    <main id="main-content">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="footer-mark">Ritch<br />& Associates</div>
+      <p>Strategic advisory at the intersection of business and government.</p>
+      <nav aria-label="Legal">
+        <a href="/privacy">Privacy</a>
+        <a href="/disclosures">Disclosures</a>
+      </nav>
+      <p class="footer-parent">A Ritch Ventures company.</p>
+      <p class="footer-copy">&copy; {new Date().getFullYear()} Ritch & Associates</p>
+    </footer>
+    <script>
+      const toggle = document.querySelector(".nav-toggle");
+      const nav = document.querySelector(".site-nav");
+      toggle?.addEventListener("click", () => {
+        const open = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!open));
+        nav?.toggleAttribute("data-open", !open);
+      });
+    </script>
+  </body>
+</html>

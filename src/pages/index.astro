@@ -1,0 +1,109 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ServiceDockets from "../components/ServiceDockets.astro";
+import ApproachFoldout from "../components/ApproachFoldout.astro";
+import InquiryStrip from "../components/InquiryStrip.astro";
+
+const situations = [
+  ["01", "Regulatory change", "A shift in rules, oversight, or expectations is changing the operating environment."],
+  ["02", "Public-sector opportunity", "A potential program, partnership, or government-facing initiative requires disciplined evaluation."],
+  ["03", "Reputation pressure", "Public attention is affecting leadership decisions, stakeholder confidence, or business continuity."],
+  ["04", "Consequential decision", "A high-stakes choice requires business judgment informed by public-sector context."],
+];
+---
+
+<BaseLayout
+  title="Ritch & Associates"
+  description="Strategic advisory for organizations navigating government, regulation, public-sector opportunities, reputational pressure, and other high-stakes situations."
+>
+  <section class="hero section-shell" aria-labelledby="hero-title">
+    <h1 id="hero-title">
+      The stakes are
+      <button class="redaction" type="button" aria-pressed="false" aria-label="Reveal the word public">
+        <span>public.</span><i aria-hidden="true"></i>
+      </button>
+      <br />The strategy<br />is precise.
+    </h1>
+    <div class="hero-bottom">
+      <p>Ritch & Associates helps organizations understand public-sector complexity, align strategy with government realities, and coordinate a disciplined response when the stakes are high.</p>
+      <a class="ticket-link" href="/contact">Request a Conversation <span aria-hidden="true">&#8599;</span></a>
+    </div>
+  </section>
+
+  <section class="situations section-shell" aria-labelledby="situations-title">
+    <div class="section-kicker">
+      <span>Situation index</span>
+      <span>Four common triggers</span>
+    </div>
+    <div class="situation-layout">
+      <div class="brace" aria-hidden="true">&#125;</div>
+      <div>
+        <h2 id="situations-title">When the environment changes, leadership still has to decide.</h2>
+        <div class="situation-grid">
+          {situations.map(([number, title, copy]) => (
+            <article id={`situation-${number}`}>
+              <span class="notation">Index {number}</span>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+      <ol class="vertical-index" aria-label="Situation index numbers">
+        {situations.map(([number, title]) => <li><a href={`#situation-${number}`} aria-label={title}>{number}</a></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="services-home section-shell" aria-labelledby="services-title">
+    <div class="section-kicker">
+      <span>Working categories</span>
+      <span>Review scope and limits</span>
+    </div>
+    <div class="section-heading-row">
+      <h2 id="services-title">Four dockets.<br />One coordinated view.</h2>
+      <p>Open each briefing row for the situation, possible strategic work, and important limits.</p>
+    </div>
+    <ServiceDockets />
+  </section>
+
+  <section class="approach section-shell" aria-labelledby="approach-title">
+    <div class="section-kicker">
+      <span>Working method</span>
+      <span>The Public Record</span>
+    </div>
+    <div class="section-heading-row">
+      <h2 id="approach-title">A brief should make the next action clearer.</h2>
+      <p>The work begins with orientation, not assumption. Each step builds the shared record needed for coordinated decisions.</p>
+    </div>
+    <ApproachFoldout />
+  </section>
+
+  <section class="relationship section-shell" aria-labelledby="relationship-title">
+    <div class="relationship-statement">
+      <span class="notation">Margin note / Affiliation</span>
+      <h2 id="relationship-title">Part of a broader business context.</h2>
+    </div>
+    <div class="relationship-note">
+      <span class="note-arrow" aria-hidden="true">&#8594;</span>
+      <p class="hand-note">Ritch Ventures relationship</p>
+      <div>
+        <h3>A Ritch Ventures company.</h3>
+        <p>Ritch & Associates is part of Ritch Ventures. The relationship provides broader business context and a connection to complementary capabilities while Ritch & Associates maintains a focused strategic advisory role.</p>
+        <a class="text-link" href="/about">Read the relationship note</a>
+      </div>
+    </div>
+    <div class="brace brace-right" aria-hidden="true">&#125;</div>
+  </section>
+
+  <InquiryStrip />
+
+  <script>
+    const redaction = document.querySelector<HTMLButtonElement>(".redaction");
+    redaction?.addEventListener("click", () => {
+      const revealed = redaction.getAttribute("aria-pressed") === "true";
+      redaction.setAttribute("aria-pressed", String(!revealed));
+      redaction.setAttribute("aria-label", revealed ? "Reveal the word public" : "Hide the word public");
+    });
+  </script>
+</BaseLayout>

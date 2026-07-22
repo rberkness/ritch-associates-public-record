@@ -1,0 +1,59 @@
+---
+const services = [
+  {
+    number: "001",
+    title: "Government Relations & Advocacy",
+    trigger: "When a business decision depends on understanding public-sector priorities, processes, or stakeholders.",
+    work: "Ritch & Associates may help clarify the environment, organize stakeholder considerations, and shape a disciplined engagement strategy.",
+    limit: "No governmental action, access, influence, or outcome is guaranteed.",
+  },
+  {
+    number: "002",
+    title: "Regulatory Strategy & Compliance",
+    trigger: "When regulatory change, oversight, or compliance questions affect planning and execution.",
+    work: "The firm may help leadership assess business implications, coordinate internal and external advisors, and align a practical response.",
+    limit: "This strategic support is not a substitute for legal, regulatory, accounting, or compliance advice.",
+  },
+  {
+    number: "003",
+    title: "Crisis & Special Situations Advisory",
+    trigger: "When public scrutiny, reputational pressure, or a consequential event requires clear decision-making.",
+    work: "The firm may help define priorities, align decision-makers and advisors, and support an orderly response under pressure.",
+    limit: "No crisis, communications, reputational, or business outcome is guaranteed.",
+  },
+  {
+    number: "004",
+    title: "Incentives, Grants & Public-Private Partnerships",
+    trigger: "When an organization is evaluating a public-sector opportunity or a potential public-private structure.",
+    work: "Ritch & Associates may help assess strategic fit, organize requirements, and coordinate the business case with appropriate specialists.",
+    limit: "No funding, award, approval, partnership, or eligibility determination is guaranteed.",
+  },
+];
+---
+
+<div class="docket-list">
+  {services.map((service) => (
+    <details class="docket-row">
+      <summary>
+        <span class="docket-number">Docket No. {service.number}</span>
+        <span class="docket-title">{service.title}</span>
+        <span class="docket-action" aria-hidden="true">Open brief</span>
+      </summary>
+      <div class="docket-brief">
+        <div>
+          <span class="notation">Situation</span>
+          <p>{service.trigger}</p>
+        </div>
+        <div>
+          <span class="notation">Strategic work</span>
+          <p>{service.work}</p>
+        </div>
+        <div>
+          <span class="notation">Important limit</span>
+          <p>{service.limit}</p>
+        </div>
+        <a class="text-link" href="/contact">Request a Conversation</a>
+      </div>
+    </details>
+  ))}
+</div>

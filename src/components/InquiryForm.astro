@@ -1,0 +1,97 @@
+<form class="inquiry-form" id="inquiry-form" novalidate>
+  <div class="form-notice" role="note">
+    <strong>Representative concept form</strong>
+    <p>This form runs locally in your browser. No information is transmitted or stored.</p>
+  </div>
+  <fieldset>
+    <legend>Contact record</legend>
+    <div class="form-grid">
+      <label>Full name <span aria-hidden="true">*</span><input name="name" autocomplete="name" required /></label>
+      <label>Email <span aria-hidden="true">*</span><input type="email" name="email" autocomplete="email" required /></label>
+      <label>Phone<input type="tel" name="phone" autocomplete="tel" /></label>
+      <label>Organization <span aria-hidden="true">*</span><input name="organization" autocomplete="organization" required /></label>
+      <label>Title<input name="title" autocomplete="organization-title" /></label>
+      <label>Website<input type="url" name="website" autocomplete="url" inputmode="url" /></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Matter index</legend>
+    <div class="form-grid">
+      <label>Inquiry type <span aria-hidden="true">*</span>
+        <select name="inquiryType" required>
+          <option value="">Select one</option>
+          <option>Prospective client</option>
+          <option>Referral partner</option>
+          <option>Media</option>
+          <option>Public-sector stakeholder</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Area of interest <span aria-hidden="true">*</span>
+        <select name="interest" required>
+          <option value="">Select one</option>
+          <option>Government relations and advocacy</option>
+          <option>Regulatory strategy and compliance</option>
+          <option>Crisis and special situations advisory</option>
+          <option>Incentives, grants, and public-private partnerships</option>
+          <option>General inquiry</option>
+        </select>
+      </label>
+      <label>Matter stage <span aria-hidden="true">*</span>
+        <select name="stage" required>
+          <option value="">Select one</option>
+          <option>Planning</option>
+          <option>Active issue</option>
+          <option>Time-sensitive issue</option>
+          <option>Ongoing support</option>
+        </select>
+      </label>
+      <label>Primary jurisdiction or geography, if relevant<input name="geography" /></label>
+      <label>Preferred contact method
+        <select name="contactMethod">
+          <option>Email</option>
+          <option>Phone</option>
+        </select>
+      </label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Brief summary</legend>
+    <label>What should the firm understand? <span aria-hidden="true">*</span>
+      <textarea name="summary" rows="7" required aria-describedby="summary-guidance"></textarea>
+    </label>
+    <p id="summary-guidance" class="field-guidance">Do not submit privileged, classified, regulated, or highly sensitive information. Do not include personal identifiers, account credentials, or detailed incident evidence.</p>
+  </fieldset>
+  <label class="check-label">
+    <input type="checkbox" name="privacy" required />
+    <span>I understand this is a local-only concept form and have reviewed the <a href="/privacy">privacy notice</a>.</span>
+  </label>
+  <p class="form-error" id="form-error" role="alert" hidden>Please complete the required fields and correct any invalid entries.</p>
+  <button class="submit-button" type="submit">Create local success state <span aria-hidden="true">&#8594;</span></button>
+</form>
+
+<section class="form-success" id="form-success" tabindex="-1" hidden>
+  <span class="notation">Local record complete</span>
+  <h2>Thank you. The concept interaction is complete.</h2>
+  <p>No information was transmitted, stored, or delivered. A production form would require approved routing, security controls, retention rules, and delivery testing.</p>
+  <a class="text-link" href="/">Return to the public record</a>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#inquiry-form");
+  const error = document.querySelector<HTMLElement>("#form-error");
+  const success = document.querySelector<HTMLElement>("#form-success");
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!form.checkValidity()) {
+      error?.removeAttribute("hidden");
+      form.reportValidity();
+      return;
+    }
+    error?.setAttribute("hidden", "");
+    form.setAttribute("hidden", "");
+    success?.removeAttribute("hidden");
+    success?.focus();
+  });
+</script>

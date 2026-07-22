@@ -1,0 +1,19 @@
+---
+const steps = [
+  ["01", "Assess", "Establish the facts, constraints, timing, and business objective."],
+  ["02", "Map", "Identify relevant stakeholders, dependencies, risks, and open questions."],
+  ["03", "Align", "Set priorities and coordinate leadership with the right external advisors."],
+  ["04", "Act", "Support disciplined execution while the environment continues to change."],
+];
+---
+
+<div class="foldout" aria-label="Four-step advisory approach">
+  <img class="foldout-art" src="/assets/folded-brief.webp" alt="Four-panel paper brief connected by a scarlet line" loading="lazy" />
+  {steps.map(([number, title, copy]) => (
+    <article class="fold-panel">
+      <span class="fold-number">{number}</span>
+      <h3>{title}</h3>
+      <p>{copy}</p>
+    </article>
+  ))}
+</div>

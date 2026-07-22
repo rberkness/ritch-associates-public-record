@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import ApproachFoldout from "../components/ApproachFoldout.astro";
+import InquiryStrip from "../components/InquiryStrip.astro";
+---
+
+<BaseLayout title="About" description="Learn about the Ritch & Associates strategic advisory model and the firm's relationship with Ritch Ventures.">
+  <PageHeader eyebrow="Advisory model" number="007" title="Business judgment informed by public-sector context." intro="Ritch & Associates works at the intersection of business strategy and government reality, helping organizations make sense of complex environments and coordinate consequential decisions." />
+  <section class="editorial-split section-shell" aria-labelledby="model-title">
+    <div>
+      <span class="notation">Operating principle / 01</span>
+      <h2 id="model-title">Strategy before activity.</h2>
+    </div>
+    <div class="prose-column">
+      <p>The firm begins by understanding the business objective, the decision environment, and the stakeholders or constraints that may shape the path forward.</p>
+      <p>That orientation supports clearer priorities and better coordination among leadership, counsel, communications advisors, financial professionals, and other specialists already involved in a matter.</p>
+      <p>Ritch & Associates does not replace licensed professional advice. Its role is strategic: bringing business considerations and public-sector context into one working view.</p>
+    </div>
+  </section>
+  <section class="about-approach section-shell" aria-labelledby="method-title">
+    <div class="section-kicker"><span>Approach</span><span>Assess / Map / Align / Act</span></div>
+    <h2 id="method-title">A disciplined working sequence.</h2>
+    <ApproachFoldout />
+  </section>
+  <section class="ventures-note section-shell" aria-labelledby="ventures-title">
+    <span class="giant-brace" aria-hidden="true">&#125;</span>
+    <div>
+      <span class="notation">Margin note / Parent company</span>
+      <h2 id="ventures-title">The Ritch Ventures relationship.</h2>
+      <p>Ritch & Associates is a Ritch Ventures company. The affiliation provides broader business context and a connection to complementary capabilities. Any involvement by another organization would depend on the situation and a separate, appropriate scope.</p>
+    </div>
+  </section>
+  <InquiryStrip />
+</BaseLayout>

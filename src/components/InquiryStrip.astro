@@ -1,0 +1,18 @@
+---
+interface Props {
+  heading?: string;
+}
+const { heading = "Put the situation on the table." } = Astro.props;
+---
+
+<section class="inquiry-band" aria-labelledby="inquiry-heading">
+  <div class="inquiry-dark">
+    <span class="rotated-note">Case No. 005</span>
+    <h2 id="inquiry-heading">{heading}</h2>
+    <p>Share only enough information to help identify the appropriate next conversation.</p>
+  </div>
+  <div class="inquiry-ticket">
+    <a href="/contact">Request a Conversation <span aria-hidden="true">&#8599;</span></a>
+    <small>No information is transmitted from this concept.</small>
+  </div>
+</section>
