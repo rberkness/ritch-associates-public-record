@@ -7,7 +7,7 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = true } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const pageTitle = title === "Ritch & Associates" ? title : `${title} | Ritch & Associates`;
 const organization = {
@@ -15,6 +15,7 @@ const organization = {
   "@type": "Organization",
   name: "Ritch & Associates",
   url: "https://ritchandassociates.com/",
+  description: "Strategic advisory at the intersection of business and government.",
   parentOrganization: {
     "@type": "Organization",
     name: "Ritch Ventures",
@@ -39,7 +40,7 @@ const navItems = [
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href="/assets/logo-ritch-and-associates.png" />
     <meta name="theme-color" content="#F4F6F3" />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ritch & Associates" />
     <meta property="og:title" content={pageTitle} />
